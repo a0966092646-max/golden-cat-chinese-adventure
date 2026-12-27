@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>黃金喵 3D｜V1.4.1</title>
+    <title>黃金喵 3D｜V1.5</title>
     <style>
       * {
         box-sizing: border-box;
@@ -69,165 +69,307 @@
           max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
         pointer-events: none;
       }
-      #top {
-        display: grid;
-        gap: var(--gap);
-        width: min(100%, 620px);
-        margin: auto;
-      }
-      header,
-      nav,
+      #top,
       #mission,
-      #controls {
+      #controls,
+      nav,
+      #guide,
+      .hud,
+      #coins {
         display: flex;
         align-items: center;
-        gap: var(--gap);
+        gap: 8px;
       }
-      header,
-      nav,
+      #top {
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .hud,
+      #coins,
+      #menuBtn,
+      #resetCam,
       #mission,
-      #controls button {
+      #drawer,
+      #full {
+        background: rgba(13, 24, 35, 0.79);
+        color: white;
+        border: 1px solid #ffffff38;
+        box-shadow: 0 2px 6px #00102824;
+        backdrop-filter: blur(9px);
+        -webkit-backdrop-filter: blur(9px);
+        border-radius: 30px;
+      }
+      #menuBtn,
+      #resetCam,
+      #voice,
+      #full {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        display: grid;
+        place-content: center;
         pointer-events: auto;
       }
-      .badge {
-        display: flex;
-        align-items: center;
+      #voice {
+        background: transparent;
+        color: #fff;
+        box-shadow: none;
+      }
+      #ui svg {
+        width: 23px;
+        height: 23px;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .hud {
+        padding: 0 12px;
+        position: relative;
+        height: 44px;
+        pointer-events: auto;
         gap: 6px;
-        padding: 0 10px;
-        min-height: 44px;
-        white-space: nowrap;
-      }
-      #logo {
-        width: 29px;
-        height: 29px;
-      }
-      #brand {
-        letter-spacing: 0.02em;
+        font-size: 16px;
       }
       #world {
-        flex: 1;
-        width: 0;
-        font-size: clamp(13px, 3.7vw, 17px);
-        text-overflow: ellipsis;
-        padding: 0 7px;
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        width: 100%;
+        font-size: 16px;
+      }
+      #ui .hud svg {
+        width: 17px;
       }
       #coins {
-        font-variant-numeric: tabular-nums;
+        padding: 0 13px 0 9px;
+        min-height: 38px;
+        align-self: center;
+        white-space: nowrap;
       }
-      #coins:before {
+      #coins::before {
         content: "";
-        height: 14px;
-        width: 14px;
-        border: 3px solid #ffa11a;
-        background: #ffc42c;
-        box-shadow: inset 2px 2px #ffe780;
+        background: #ffcb37;
+        width: 15px;
+        height: 15px;
+        border: 3px solid #ffac11;
         border-radius: 50%;
-      }
-      nav {
-        display: grid;
-        grid-template-columns: 1fr 1.44fr 1fr 1.9fr;
-      }
-      nav button {
-        padding: 4px 0;
-        font-size: clamp(14px, 4.4vw, 20px);
+        box-shadow: inset 2px 1px #fff594;
       }
       #mission {
-        background: #172e54ed;
         color: white;
-        min-height: 48px;
-        border-radius: 15px;
-        padding: 3px 10px 3px 2px;
-        box-shadow: 0 4px 10px #26305823;
-        justify-content: space-between;
+        gap: 4px;
+        margin-top: 7px;
+        width: max-content;
+        pointer-events: auto;
+        padding: 0 12px 0 0;
+        background: #102132bd;
+        min-height: 44px;
       }
       #goal {
-        font-size: clamp(16px, 4.6vw, 21px);
+        font-size: 17px;
         white-space: nowrap;
-      }
-      #progress {
-        color: #ffe082;
-        white-space: nowrap;
-        min-width: 2em;
-        text-align: right;
-      }
-      #voice {
-        box-shadow: none;
-        background: none;
-        color: white;
-        display: grid;
-        place-items: center;
-        padding: 0;
-        width: 42px;
-      }
-      #voice svg {
-        width: 24px;
       }
       #guide {
-        display: flex;
-        gap: 6px;
-        align-items: center;
+        color: #ffe57c;
+        padding-left: 5px;
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
       }
-      #arrow {
-        width: 24px;
-        height: 24px;
-        fill: #ffdb56;
-        flex-shrink: 0;
+      #ui #arrow {
+        width: 21px;
+        height: 21px;
+        fill: #ffdc50;
+        stroke: none;
       }
       #controls {
         position: absolute;
-        inset: auto 3px 0;
+        inset: auto clamp(7px, 2.5vw, 40px) clamp(4px, 3vh, 28px);
         align-items: flex-end;
         justify-content: space-between;
       }
-      .pad {
-        display: grid;
-        grid-template-columns: repeat(3, var(--size));
-        gap: 6px;
-        --size: clamp(46px, min(14vw, 8.4dvh), 66px);
-      }
-      #controls button {
+      #stick,
+      #jump {
+        pointer-events: auto;
         touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
         display: grid;
-        place-content: center;
-        border: 2px solid white;
-        background: #fffffff2;
-        box-shadow: 0 4px 0 #16305b50;
+        place-items: center;
+        border: 2px solid #ffffffe6;
+        background: #0a182e4d;
+        border-radius: 50%;
+        box-shadow:
+          0 1px 4px #12203f45,
+          inset 0 1px 6px #00164125;
+        aspect-ratio: 1;
+        color: white;
       }
-      .pad button {
-        height: var(--size);
+      #stick {
+        width: clamp(103px, min(30vw, 30dvh), 148px);
+        position: relative;
+      }
+      #knob {
+        display: block;
+        width: 49%;
+        height: 49%;
+        background: linear-gradient(140deg, #fffe, #fffa);
+        border: 1px solid white;
+        border-radius: 50%;
+        box-shadow: 0 2px 8px #1115;
+      }
+      #ui #stick svg {
+        position: absolute;
+        width: 92%;
+        height: 92%;
+        stroke-width: 1.9;
+      }
+      #jump {
+        width: clamp(74px, min(21vw, 23dvh), 104px);
         padding: 0;
-        border-radius: 30%;
       }
-      .pad button:first-child {
-        grid-column: 2;
+      #jump:active,
+      .held {
+        background: #1b283ac9 !important;
       }
-      .pad button:nth-child(2) {
-        grid-column: 1;
+      #ui #jump svg {
+        height: 60%;
+        width: 60%;
+        stroke-width: 2.9;
+        filter: drop-shadow(0 1px 2px #1227);
       }
-      .pad svg {
-        width: 26px;
-        height: 26px;
-        fill: #233658;
+      #resetCam {
+        position: absolute;
+        bottom: calc(clamp(74px, min(21vw, 23dvh), 104px) + 12px);
+        right: 0;
+        background: #1020348f;
       }
-      #controls .held {
-        background: #ffd354;
+      #drawer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        pointer-events: auto;
+        padding: 14px;
+        width: min(336px, 100%);
+        border-radius: 24px;
+        background: #101c2df5;
+        max-height: 100%;
+        overflow: auto;
       }
-      #controls #jump {
+      #drawer header {
         display: flex;
         align-items: center;
-        gap: 3px;
-        height: clamp(57px, 10dvh, 76px);
-        font-size: clamp(21px, 6vw, 26px);
-        background: var(--gold);
-        border-color: #ffe997;
-        border-radius: 24px;
+        justify-content: space-between;
+        font-size: 20px;
       }
-      #jump svg {
-        width: 21px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 3;
+      #drawer nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 14px 0;
       }
+      #drawer button {
+        background: #ffffff17;
+        color: white;
+        box-shadow: none;
+        font-size: 18px;
+        padding: 4px;
+      }
+      #drawer #exit {
+        width: 44px;
+        border-radius: 50%;
+        font-size: 25px;
+      }
+      #drawer #go {
+        width: 100%;
+        background: #ffda4e;
+        color: #1d2c3d;
+        font-size: 20px;
+      }
+      #drawer p {
+        font-size: 15px;
+        line-height: 1.65;
+        color: #c1dbed;
+        margin: 8px 0 14px;
+      }
+      #full {
+        margin-left: auto;
+        margin-right: 9px;
+      }
+      #resume {
+        pointer-events: auto;
+        display: block;
+        margin: 8px auto;
+        background: #ffdc64;
+        font-size: 20px;
+      }
+      #panel {
+        grid-template-rows: minmax(min-content, 1fr);
+      }
+      #panel .card {
+        background: #13243af7;
+        border: 1px solid #ffffff54;
+        box-shadow: 0 16px 35px #08113566;
+        color: white;
+      }
+      #panel #counter {
+        color: #ffdb72;
+      }
+      #panel button {
+        color: #10243d;
+      }
+      #panel #answers button {
+        background: #fff;
+      }
+      #notice,
+      #error {
+        z-index: 5;
+      }
+      @media (orientation: landscape) and (max-height: 550px) {
+        #mission {
+          margin-top: 0;
+          position: absolute;
+          top: 0;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        #goal {
+          font-size: 16px;
+        }
+        #drawer {
+          width: min(510px, 98%);
+          padding: 9px 16px;
+        }
+        #drawer nav {
+          grid-template-columns: 1fr 1fr 1fr 1.6fr;
+          margin: 7px 0;
+        }
+        #drawer p {
+          margin: 6px 0;
+        }
+      }
+      @media (orientation: landscape) and (max-width: 786px) {
+        #mission {
+          position: static;
+          transform: none;
+          margin-top: 6px;
+        }
+      }
+      @media (max-width: 345px) {
+        .hud {
+          font-size: 14px;
+          padding: 0 8px;
+        }
+        #coins {
+          font-size: 14px;
+        }
+        #drawer button {
+          font-size: 16px;
+        }
+      }
+
       #panel {
         position: fixed;
         inset: 0;
@@ -335,218 +477,65 @@
       #error:empty {
         display: none;
       }
-      @media (max-width: 365px) {
-        .badge {
-          padding: 0 6px;
-          gap: 3px;
-          font-size: 14px;
-        }
-        #logo {
-          width: 22px;
-        }
-        .suffix {
-          display: none;
-        }
-        #goal {
-          font-size: 15px;
-        }
-        #voice {
-          width: 35px;
-        }
-        #progress {
-          font-size: 14px;
-        }
-      }
-      @media (min-width: 850px), (orientation: landscape) and (max-height: 540px) {
-        #top {
-          width: min(100%, 1080px);
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-        }
-        #mission {
-          grid-column: 1 / -1;
-          width: min(420px, 100%);
-          justify-self: center;
-        }
-      }
-      @media (max-height: 540px) and (orientation: landscape) {
-        #top {
-          gap: 5px;
-        }
-        nav,
-        header {
-          gap: 4px;
-        }
-        nav button {
-          font-size: clamp(13px, 2.14vw, 17px);
-        }
-        #goal {
-          font-size: 16px;
-        }
-        #world,
-        .badge {
-          font-size: 14px;
-        }
-        #logo,
-        .suffix {
-          display: none;
-        }
-        .badge {
-          padding: 0 5px;
-        }
-        #mission {
-          width: min(360px, 100%);
-          min-height: 38px;
-        }
-        #voice,
-        nav button,
-        #world,
-        .badge {
-          min-height: 36px;
-        }
-        .pad {
-          --size: 44px;
-          gap: 4px;
-        }
-      }
-      @media (max-width: 610px) and (orientation: landscape) {
-        #brand {
-          display: none;
-        }
-        nav button {
-          font-size: clamp(11px, 2.08vw, 13px);
-        }
-      }
-
-      @media (min-width: 850px) and (max-width: 980px) {
-        nav button {
-          font-size: 18px;
-        }
-      }
-      @media (min-height: 541px) and (max-width: 390px) {
-        #brand .suffix {
-          display: none;
-        }
-      }
-      @media (max-height: 540px) and (max-width: 680px) and (orientation: landscape) {
-        #brand {
-          display: none;
-        }
-      }
-      @media (max-width: 350px) {
-        #brand {
-          font-size: 13px;
-        }
-        #brand svg {
-          display: none;
-        }
-      }
-      @media (max-width: 375px) {
-        #world {
-          font-size: 13px;
-        }
-      }
-      @media (max-width: 319px) {
-        #brand {
-          display: none;
-        }
-        nav button {
-          font-size: 4vw;
-        }
-      }
-      #panel {
-        grid-template-rows: minmax(min-content, 1fr);
-      }
-      #unitName {
-        font: 700 15px var(--ui);
-        display: none;
-      }
-      @media (min-width: 700px) {
-        #unitName {
-          display: block;
-          color: #b0e6ff;
-        }
-      }
-
-      #resume {
-        pointer-events: auto;
-        display: block;
-        margin: 10px auto;
-        background: #ffdc64;
-        font-size: 20px;
-      }
-      #mission {
-        background: #20395f;
-      }
-      #coins {
-        max-width: 28vw;
-        overflow: hidden;
-      }
-      @media (max-width: 410px) {
-        #brand .suffix {
-          display: none;
-        }
-      }
-      @media (max-width: 360px) {
-        #brand svg {
-          display: none;
-        }
-      }
-      @media (min-width: 541px) and (max-width: 849px) and (min-height: 541px) {
-        #top {
-          width: min(100%, 540px);
-        }
-      }
     </style>
   </head>
   <body>
     <div id="ui">
       <div id="top">
+        <div style="display: flex; gap: 7px; align-items: center">
+          <button id="menuBtn" aria-label="遊戲選單">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+          <label class="hud"
+            ><span id="unitName">森林島</span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg
+            ><select id="world" aria-label="選擇關卡"></select
+          ></label>
+        </div>
+        <span id="coins" aria-label="金幣">0</span>
+      </div>
+      <div id="mission">
+        <button id="voice" aria-label="聽任務">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor" />
+            <path d="M16 8Q20 12 16 16M19 5Q26 12 19 19" />
+          </svg>
+        </button>
+        <div id="goal">載入中…</div>
+        <div id="guide">
+          <span id="progress"></span><svg id="arrow" viewBox="0 0 24 24"><path d="M12 1 22 22 12 17 2 22Z" /></svg>
+        </div>
+      </div>
+      <button id="resume" hidden></button>
+      <div id="controls">
+        <div id="stick" role="group" aria-label="拖曳搖桿移動">
+          <svg viewBox="0 0 100 100"><path d="m45 9 5-4 5 4M9 45l-4 5 4 5M91 45l4 5-4 5M45 91l5 4 5-4" /></svg
+          ><span id="knob"></span>
+        </div>
+        <button id="resetCam" aria-label="鏡頭回正">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 7H7L9 4H15L17 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18V9Q2 7 4 7Z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+        </button>
+        <button id="jump" aria-label="跳躍">
+          <svg viewBox="0 0 32 32"><path d="M16 25V5M6 15L16 5L26 15M7 28H25" /></svg>
+        </button>
+      </div>
+      <section id="drawer" hidden>
         <header>
-          <div id="brand" class="badge">
-            <svg id="logo" viewBox="0 0 36 36" aria-hidden="true">
-              <path
-                fill="#ffbf32"
-                stroke="#e48c1e"
-                stroke-width="2"
-                d="M3 18 4 4 13 10 Q18 8 23 10 L32 4 33 18 Q36 32 18 33 Q0 32 3 18Z"
-              />
-              <g fill="#29314c">
-                <circle cx="11" cy="20" r="2" />
-                <circle cx="25" cy="20" r="2" />
-                <path d="M15 23h6l-3 3Z" />
-              </g></svg
-            >黃金喵<span class="suffix">3D</span>
-          </div>
-          <select id="world" aria-label="選擇關卡"></select
-          ><span id="coins" class="badge" aria-label="金幣">0</span>
+          黃金喵 3D<button id="full" aria-label="切換全螢幕">
+            <svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15" /></svg></button
+          ><button id="exit" aria-label="關閉選單">×</button>
         </header>
         <nav>
           <button id="review">複習</button><button id="exam">模擬考</button><button id="wrong">錯題</button
           ><button id="report">家長報告</button>
         </nav>
-        <div id="mission">
-          <button id="voice" aria-label="聽任務">
-            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
-              <path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor" />
-              <path d="M16 8Q20 12 16 16M19 5Q26 12 19 19" />
-            </svg>
-          </button>
-          <span id="unitName"></span>
-          <div id="goal">載入中…</div>
-          <div id="guide">
-            <span id="progress"></span
-            ><svg id="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 22 22 12 17 2 22Z" /></svg>
-          </div>
-        </div>
-      </div>
-      <button id="resume" hidden></button>
-      <div id="controls">
-        <div class="pad"></div>
-        <button id="jump">
-          <svg viewBox="0 0 24 24"><path d="m3 12 9-8 9 8M3 21l9-8 9 8" /></svg><span id="jumpLabel">跳躍</span>
-        </button>
-      </div>
+        <p id="instructions">左手推搖桿移動，右手滑動畫面轉頭。按 ↑ 跳躍，按相機讓鏡頭回正。</p>
+        <button id="go">繼續冒險</button>
+      </section>
     </div>
+
     <div id="panel" hidden role="dialog" aria-modal="true">
       <div class="card">
         <div id="counter"></div>
@@ -759,7 +748,7 @@
       readBtn.innerHTML = "🔊 " + annotate("聽題目");
       $("listen").before(readBtn);
       readBtn.onclick = () => say(promptAudio);
-      for (let id of ["review", "exam", "wrong", "report", "jumpLabel", "next", "close"])
+      for (let id of ["review", "exam", "wrong", "report", "next", "close"])
         $(id).innerHTML = annotate($(id).textContent);
       $("listen").innerHTML = "🔊 " + annotate("聽語詞");
       const scene = new T.Scene();
@@ -772,12 +761,14 @@
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = T.PCFSoftShadowMap;
       document.body.prepend(renderer.domElement);
-      scene.add(new T.HemisphereLight(0xffffff, 0x7890b8, 1.82));
-      const sun = new T.DirectionalLight(0xfff0d1, 2.28);
-      sun.position.set(12, 30, 15);
+      scene.add(new T.HemisphereLight(0xffffff, 0xabc5f0, 1.65));
+      const sun = new T.DirectionalLight(0xfff0d1, 2.05);
+      sun.position.set(-14, 29, 15);
       sun.castShadow = true;
       sun.shadow.mapSize.set(1024, 1024);
-      Object.assign(sun.shadow.camera, { left: -35, right: 35, top: 35, bottom: -35 });
+      Object.assign(sun.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19, far: 80 });
+      sun.shadow.normalBias = 0.034;
+      sun.shadow.bias = -0.00022;
       scene.add(sun, sun.target);
       function box(parent, w, h, d, x, y, z, c) {
         let m = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshStandardMaterial({ color: c, roughness: 0.75 }));
@@ -793,37 +784,113 @@
         parent.add(m);
         return m;
       }
-      function cat(c) {
-        let g = new T.Group();
-        box(g, 1.1, 0.85, 0.85, 0, 0.85, 0, c);
-        box(g, 1.45, 1.15, 1.15, 0, 1.8, -0.12, c);
-        for (let s of [-1, 1]) {
-          box(g, 0.38, 0.48, 0.45, s * 0.48, 2.5, -0.1, c);
-          box(g, 0.22, 0.25, 0.06, s * 0.48, 2.52, -0.35, 0xffa3b7);
-          sphere(g, 0.22, s * 0.36, 1.87, -0.72, 0xffffff);
-          sphere(g, 0.145, s * 0.36, 1.87, -0.89, 0x202238);
-          sphere(g, 0.05, s * 0.36 - 0.04, 1.94, -1.01, 0xffffff);
-        }
-        box(g, 0.55, 0.27, 0.12, 0, 1.47, -0.74, 0xffe9c2);
-        box(g, 0.16, 0.12, 0.15, 0, 1.59, -0.83, 0xf18ca0);
-        let legs = [];
-        for (let x of [-0.34, 0.34])
-          for (let z of [-0.27, 0.27]) legs.push(box(g, 0.34, 0.55, 0.34, x, 0.28, z, c));
-        let tail = box(g, 0.28, 0.85, 0.28, 0, 1.15, 0.65, c);
-        tail.rotation.x = 0.6;
-        g.userData.legs = legs;
-        let stripe = c === 0xffba32 ? 0xdc731e : 0x202337;
-        for (let i = -1; i <= 1; i++) box(g, 0.15, i ? 0.33 : 0.45, 0.04, i * 0.34, 2.2, 0.47, stripe);
-        box(g, 1.18, 0.18, 1, 0, 1.24, 0, c === 0xffba32 ? 0x00a49c : 0xff6676);
-        box(g, 0.3, 0.21, 0.3, 0, 1.49, 0.9, 0xfff1d9);
-        scene.add(g);
+      function part(parent, x, y, z) {
+        const g = new T.Group();
+        g.position.set(x, y, z);
+        parent.add(g);
         return g;
       }
+      function solid(parent, geo, c, x, y, z) {
+        const m = new T.Mesh(geo, new T.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.92 }));
+        m.position.set(x, y, z);
+        m.castShadow = m.receiveShadow = true;
+        parent.add(m);
+        return m;
+      }
+      function tube(parent, x, y, z, r, R, h, c, n = 10) {
+        return solid(parent, new T.CylinderGeometry(r, R, h, n), c, x, y, z);
+      }
+      function gemShape(parent, x, y, z, w, h, d, c, detail = 0) {
+        let m = solid(parent, new T.DodecahedronGeometry(1, detail), c, x, y, z);
+        m.scale.set(w, h, d);
+        return m;
+      }
+      function soft(parent, x, y, z, w, h, d, c, r = 0.07) {
+        const geo = new T.BoxGeometry(w, h, d, 5, 5, 5),
+          a = geo.attributes.position;
+        let ext = new T.Vector3(w / 2 - r, h / 2 - r, d / 2 - r),
+          min = ext.clone().negate();
+        for (let i = 0; i < a.count; i++) {
+          const v = new T.Vector3().fromBufferAttribute(a, i),
+            q = v.clone().clamp(min, ext);
+          v.sub(q).normalize().multiplyScalar(r).add(q);
+          a.setXYZ(i, v.x, v.y, v.z);
+        }
+        geo.computeVertexNormals();
+        return solid(parent, geo, c, x, y, z);
+      }
+      function cat(c) {
+        const gold = c === 0xffba32,
+          ink = 0x202435,
+          cream = 0xfff3d3,
+          stripe = gold ? 0xc25817 : 0x171934,
+          scarf = gold ? 0x00b4aa : 0xfc4562;
+        if (gold) c = 0xff9e1a;
+        const g = part(scene, 0, 0, 0),
+          body = part(g, 0, 0, 0),
+          head = part(body, 0, 1.99, 0);
+        soft(body, 0, 0.98, 0, 1, 0.99, 0.78, c, 0.14);
+        soft(body, 0, 0.94, -0.34, 0.68, 0.7, 0.18, cream);
+        soft(head, 0, 0, 0, 1.56, 1.24, 1.23, c, 0.19);
+        for (let side of [-1, 1]) {
+          let ear = tube(head, 0.5 * side, 0.75, 0, 0.045, 0.395, 0.61, c, 4);
+          ear.rotation.y = Math.PI / 4;
+          ear.rotation.z = -0.22 * side;
+          let inner = tube(head, 0.5 * side, 0.76, -0.13, 0.02, 0.236, 0.4, 0xff917e, 4);
+          inner.rotation.y = Math.PI / 4;
+          inner.rotation.z = -0.22 * side;
+          for (let j = 0; j < 2; j++)
+            soft(head, side * 0.747, 0.2 - 0.25 * j, 0.09, 0.09, 0.12, 0.5, stripe, 0.04);
+          soft(head, side * 0.33, 0.02, -0.61, 0.2, 0.3, 0.1, ink, 0.045);
+          sphere(head, 0.044, side * 0.33 + 0.038, 0.09, -0.675, 0xffffff);
+          soft(head, side * 0.53, -0.18, -0.604, 0.19, 0.083, 0.036, 0xf78d77, 0.015);
+          sphere(head, 0.168, side * 0.107, -0.22, -0.596, cream);
+        }
+        soft(head, 0, -0.145, -0.76, 0.135, 0.084, 0.075, 0x853e38, 0.033);
+        for (let j = -1; j <= 1; j++) {
+          soft(head, j * 0.29, 0.47, 0.611, 0.14, j ? 0.29 : 0.46, 0.055, stripe, 0.025);
+          soft(head, j * 0.29, 0.615, 0.05, 0.14, 0.04, 1.04, stripe, 0.017);
+        }
+        soft(body, 0, 1.4, 0, 1.16, 0.21, 1.02, scarf);
+        soft(body, -0.48, 1.15, 0.48, 0.29, 0.58, 0.13, scarf).rotation.z = -0.55;
+        const legs = [];
+        for (let side of [-1, 1]) {
+          let foot = part(body, side * 0.284, 0.61, 0);
+          soft(foot, 0, -0.24, 0, 0.42, 0.5, 0.45, c);
+          soft(foot, 0, -0.5, -0.052, 0.46, 0.228, 0.57, cream);
+          legs.push(foot);
+          let arm = part(body, side * 0.605, 1.25, 0);
+          soft(arm, 0, -0.26, 0, 0.285, 0.6, 0.38, c);
+          soft(arm, 0, -0.54, 0, 0.3, 0.19, 0.39, cream);
+          legs.push(arm);
+        }
+        const bag = part(body, 0, 1, 0.48);
+        soft(bag, 0, 0, 0, 0.84, 0.77, 0.37, 0x55372e);
+        soft(bag, 0, 0, 0.068, 0.77, 0.65, 0.335, 0xaf4c20);
+        soft(bag, 0, 0.16, 0.196, 0.81, 0.31, 0.18, 0xe48e38);
+        soft(bag, 0, 0.045, 0.305, 0.136, 0.205, 0.06, 0xffdd64, 0.026);
+        const tail = part(body, 0.305, 0.61, 0.35);
+        soft(tail, 0.18, 0, 0.31, 0.26, 0.27, 0.7, c);
+        soft(tail, 0.42, 0.15, 0.6, 0.24, 0.55, 0.25, c);
+        soft(tail, 0.42, 0.44, 0.6, 0.25, 0.24, 0.26, cream);
+        g.userData = { legs, body, head, tail };
+        return g;
+      }
+      function gait(actor, speed, phase) {
+        const { legs, body, head, tail } = actor.userData,
+          cycle = Math.sin(time * 13 + phase);
+        legs.forEach((l, i) => (l.rotation.x = (!ground ? 0.54 : cycle * 0.7 * speed) * [1, -1, -1, 1][i]));
+        body.position.y = ground ? 0.085 * Math.abs(cycle) * speed : 0;
+        body.rotation.x = -0.105 * speed;
+        head.rotation.y = 0.045 * Math.sin(time * 2.2 + phase);
+        tail.rotation.z = 0.38 * Math.sin(time * 4 + phase);
+      }
+
       const player = cat(0xffba32),
         friend = cat(0x33364b),
         map = new T.Group();
       scene.add(map);
-      friend.scale.setScalar(0.76);
+      friend.scale.setScalar(0.59);
       let platforms = [],
         tokens = [],
         gates = [],
@@ -843,11 +910,435 @@
       const names = ["森林島", "天空島", "火車山洞", "星星小鎮", "彩虹樂園", "秋千公園", "回音山谷", "期末城堡"];
       lessons.forEach((l, i) => $("world").add(new Option(l.name, i)));
       $("world").add(new Option("期末城堡", 7));
+      // 將不移動的景物依區域合併，減少手機每幀的繪製次數。
+      function batch(root, shadows = true) {
+        if (!root.children.length) return;
+        root.updateMatrixWorld(true);
+        const verts = [],
+          normals = [],
+          cols = [],
+          v = new T.Vector3(),
+          normalMatrix = new T.Matrix3();
+        root.traverse((o) => {
+          if (!o.isMesh) return;
+          let { position, normal } = o.geometry.attributes,
+            index = o.geometry.index,
+            c = o.material.color;
+          normalMatrix.getNormalMatrix(o.matrixWorld);
+          for (let i = 0; i < (index || position).count; i++) {
+            let k = index ? index.getX(i) : i;
+            v.fromBufferAttribute(position, k).applyMatrix4(o.matrixWorld);
+            verts.push(v.x, v.y, v.z);
+            v.fromBufferAttribute(normal, k).applyNormalMatrix(normalMatrix);
+            normals.push(v.x, v.y, v.z);
+            cols.push(c.r, c.g, c.b);
+          }
+          o.geometry.dispose();
+          o.material.dispose();
+        });
+        root.clear();
+        const geo = new T.BufferGeometry();
+        for (let [name, arr] of [
+          ["position", verts],
+          ["normal", normals],
+          ["color", cols],
+        ])
+          geo.setAttribute(name, new T.Float32BufferAttribute(arr, 3));
+        let mesh = new T.Mesh(geo, new T.MeshLambertMaterial({ vertexColors: true, side: T.FrontSide }));
+        mesh.castShadow = shadows;
+        mesh.receiveShadow = shadows;
+        root.add(mesh);
+      }
+      const skyDome = new T.Mesh(
+        new T.SphereGeometry(185, 36, 24),
+        new T.ShaderMaterial({
+          uniforms: { zenith: { value: new T.Color() }, horizon: { value: new T.Color() } },
+          side: T.BackSide,
+          depthWrite: false,
+          vertexShader:
+            "varying float h; void main(){h=position.y/185.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+          fragmentShader: `varying float h; uniform vec3 zenith;uniform vec3 horizon;
+ void main(){gl_FragColor=vec4(mix(horizon,zenith,smoothstep(-.1,.42,h)),1.);
+ #include <colorspace_fragment>
+ }`,
+        }),
+      );
+      skyDome.renderOrder = -2;
+      scene.add(skyDome);
+      function dress(n) {
+        let seed = 334 + n;
+        function rand() {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          return seed / 4294967296;
+        }
+        const far = part(map, 0, 0, 0),
+          near = part(map, 0, 0, 0),
+          night = n === 3 || n === 7,
+          cloud = n === 1 || n === 4,
+          end = gates.at(-1).p;
+        const colors = [0x239cec, 0x5252df, 0xff8b53, 0x121239, 0x6f64fa, 0xff8698, 0x0d8799, 0x301655];
+        const mist = [0xc8fbff, 0xffdcfe, 0xffebb3, 0x685291, 0xffcff1, 0xffedbf, 0xd6f9ec, 0xff878a][n];
+        skyDome.material.uniforms.zenith.value.set(colors[n]);
+        skyDome.material.uniforms.horizon.value.set(mist);
+        scene.fog = new T.Fog(mist, 22, 105);
+        sun.color.set(night ? 0xffcded : 0xffedc6);
+        const sea = cloud ? -8 : -1.48;
+        box(far, 280, 0.3, 280, 0, sea, -31, cloud ? 0xe6d8ff : night ? 0x272667 : 0x0bb8d9);
+        for (let i = 0; i < 300; i++)
+          box(
+            far,
+            0.5 + rand() * 3,
+            0.02,
+            0.06 + rand() * 0.15,
+            rand() * 94 - 47,
+            sea + 0.16,
+            16 - rand() * 124,
+            cloud ? 0xffffff : night ? 0x817ee2 : 0x76e9ec,
+          );
+        function pine(x, y, z, k) {
+          let g = part(far, x, y, z);
+          g.scale.setScalar(k);
+          tube(g, 0, 1.45, 0, 0.3, 0.48, 3, 0x734633, 7);
+          for (let i = 0; i < 3; i++)
+            tube(g, 0, 2.4 + i * 1.25, 0, 0.07, 2.05 - 0.34 * i, 3.35, [0x096c60, 0x139053, 0x4dbd57][i], 8);
+        }
+        function tree(x, z, k, pink = false) {
+          let g = part(near, x, 0, z);
+          g.scale.setScalar(k);
+          tube(g, 0, 2, 0, 0.285, 0.59, 4, 0x894c30, 7);
+          for (let j = -1; j <= 1; j++) {
+            tube(g, j * 0.6, 3, 0, 0.15, 0.28, 2, 0x925134, 7).rotation.z = -j * 0.66;
+            gemShape(
+              g,
+              j * 1.25,
+              5 - Math.abs(j) * 1.04,
+              0,
+              1.94,
+              1.9,
+              2.2,
+              (pink ? [0xff7999, 0xffbfc0, 0xfc5aa6] : [0x36a737, 0x83d736, 0x52b632])[j + 1],
+            );
+          }
+        }
+        function palm(x, z, k, dir) {
+          let g = part(near, x, 0, z);
+          g.scale.setScalar(k);
+          for (let i = 0; i < 8; i++) {
+            let t = i / 8;
+            tube(
+              g,
+              dir * t * t,
+              0.4 + 0.765 * i,
+              0,
+              0.32 - t * 0.11,
+              0.4 - t * 0.12,
+              0.87,
+              i % 2 ? 0x9e5630 : 0xad6338,
+              8,
+            ).rotation.z = -dir * t * 0.28;
+          }
+          for (let j = 0; j < 9; j++) {
+            let leaf = part(g, dir * 0.9, 6.12, 0);
+            leaf.rotation.y = j * 2.4;
+            leaf.rotation.x = j % 2 ? 0.36 : 0;
+            const hue = [0x33ad43, 0x86d923, 0x18a765][j % 3];
+            for (let i = 0; i < 3; i++) {
+              let segment = gemShape(
+                leaf,
+                0,
+                [0.37, 0.63, 0.16][i],
+                [0.61, 1.61, 2.46][i],
+                [0.47, 0.69, 0.41][i],
+                0.18,
+                0.95,
+                hue,
+              );
+              segment.rotation.x = [-0.55, 0.08, 0.77][i];
+            }
+          }
+          for (let i = -1; i <= 1; i++) gemShape(g, dir + i * 0.39, 5.91, 0.34, 0.36, 0.44, 0.36, 0x713620);
+        }
+        function house(x, z, k, hue) {
+          const g = part(far, x, 0, z);
+          g.scale.setScalar(k);
+          box(g, 5, 4, 4, 0, 1.98, 0, 0xffe1a4);
+          tube(g, 0, 5, 0, 0.08, 4.54, 2.8, hue, 4).rotation.y = Math.PI / 4;
+          for (let s of [-1, 1]) {
+            box(g, 1, 1.34, 0.16, s * 1.5, 2.2, 2.06, 0x613e45);
+            box(g, 0.8, 1.1, 0.17, s * 1.5, 2.2, 2.09, night ? 0xffdb55 : 0x43bed1);
+          }
+          box(g, 1.25, 2.52, 0.23, 0, 1.26, 2.1, 0x774537);
+        }
+        for (let i = 0; i < 39; i++) {
+          let a = i * 2.4,
+            r = 34 + rand() * 44,
+            x = Math.sin(a) * r,
+            z = Math.cos(a) * r - 26;
+          if (Math.abs(x) < 18 && z > end.z - 10) continue;
+          let h = 7 + rand() * 24;
+          tube(
+            far,
+            x,
+            h * 0.31 - 4,
+            z,
+            rand() * 5,
+            9 + rand() * 14,
+            h,
+            [0x426589, 0x388389, 0x42709b, 0x534e77][i % 4],
+            7,
+          );
+          tube(far, x, h * 0.79 - 4, z, 0.15, 5.3, 4.3, night ? 0xb490c8 : cloud ? 0xffedf7 : 0x5ab947, 7);
+        }
+        for (let i = 0; i < 23; i++) {
+          let a = i * 2.4,
+            x = Math.sin(a) * 43,
+            z = Math.cos(a) * 48 - 30,
+            y = 5 + rand() * 16;
+          for (let j = -2; j <= 2; j++)
+            gemShape(
+              far,
+              x + j * 2.5,
+              y - Math.abs(j) * 0.55,
+              z,
+              4,
+              1.6 + rand() * 2.6,
+              3.75,
+              night ? 0x7d689d : 0xffffff,
+              1,
+            );
+        }
+        if (night)
+          for (let i = 0; i < 155; i++)
+            gemShape(far, rand() * 100 - 50, rand() * 25 + 6, rand() * -70, 0.072, 0.12, 0.07, 0xffed9d);
+        for (let s of [-1, 1]) {
+          for (let i = 0; i < 12; i++) {
+            let x = s * (17 + rand() * 12),
+              z = 7 - i * 7.6;
+            if (cloud) {
+              if (i % 3 === 1) {
+                const b = part(far, x, 4 + rand() * 10, z);
+                gemShape(b, 0, 0, 0, 2.5, 3.3, 2.5, palette[i % 7], 1);
+                tube(b, 0, -1.1, 0, 2.28, 1.66, 1.52, 0xfff4d1, 12);
+                box(b, 1.37, 1.15, 1.37, 0, -4.4, 0, 0xab5929);
+                for (let j of [-1, 1]) tube(b, j * 0.65, -3.24, 0, 0.06, 0.06, 2, 0x633626);
+              }
+            } else {
+              let h = 1 + rand() * 6;
+              gemShape(far, x, -1, z, 6.5, h, 7, n === 6 ? 0x456678 : 0x59777a);
+              gemShape(far, x, h * 0.58 - 1, z, 6, h * 0.55, 6, night ? 0x395584 : 0x73bd37);
+              pine(x, h * 0.94 - 1, z, 1 + rand());
+            }
+          }
+        }
+        if (!cloud) {
+          for (let s of [-1, 1]) {
+            for (let i = 0; i < 11; i++) {
+              let z = 2 - i * 4,
+                x = s * ((n === 3 || n === 5 ? 16 : n === 6 ? 12 : 13) + rand() * 2);
+              if (n === 0 || n === 5) {
+                gemShape(far, x, -1.3, z, 4.4, 1.62, 4.5, 0x52ae35);
+                tree(x, z, 0.73 + rand() * 0.8, n === 5);
+              } else pine(x, -1, z, 1 + rand() * 0.9);
+            }
+          }
+        }
+        if (n === 0) {
+          for (let s of [-1, 1]) {
+            palm(s * 6.5, -5.8, 1 + s * 0.09, -s);
+            palm(s * 10.1, -15, 1.18, s);
+            for (let i = 0; i < 5; i++) {
+              tree(s * (9 + rand()), -12 - i * 4.8, 0.72 + rand() * 0.55);
+              gemShape(near, s * 10, -0.24, -12 - i * 4.8, 2.3, 1.45, 2, 0x37853d);
+            }
+            for (let i = 0; i < 5; i++)
+              house(
+                s * (7 + i * 4),
+                -34 - rand() * 6,
+                0.79 + rand() * 0.38,
+                [0xdc3e25, 0xf39824, 0x15849b][i % 3],
+              );
+          }
+          let tower = part(far, -6, 0, -42);
+          for (let i = 0; i < 5; i++)
+            tube(
+              tower,
+              0,
+              1.4 + i * 2.8,
+              0,
+              2.45 - 0.27 * i,
+              2.72 - 0.27 * i,
+              2.81,
+              i % 2 ? 0xe73d2e : 0xfff3cf,
+              12,
+            );
+          tube(tower, 0, 14, 0, 2, 2, 0.54, 0x244b5c, 12);
+          tube(tower, 0, 15.18, 0, 1.08, 1.08, 2, 0xffd759, 10);
+          tube(tower, 0, 17, 0, 0.1, 2, 1.9, 0xe5312b);
+          for (let i = 0; i < 4; i++) box(tower, 0.67, 0.99, 0.3, 0, 2.3 + i * 3.1, 2.53 - i * 0.3, 0x21465b);
+          for (let i = 0; i < 18; i++)
+            box(
+              near,
+              3.98,
+              0.048,
+              1.15,
+              Math.sin(i * 0.58) * 1.3,
+              0.027,
+              -5.28 - 1.58 * i,
+              i % 2 ? 0xeeca76 : 0xf2d584,
+            ).rotation.y = Math.cos(i) * 0.16;
+        }
+        // 出發木棧橋與兩側繩欄
+        const boards = [
+          [0xb9672e, 0xdc8539, 0xc87430, 0xdb883a],
+          [0x7370c3, 0x998bf3, 0x8078cd, 0x8984dd],
+          [0x896547, 0x785138, 0x73452c, 0x926b4a],
+          [0x464583, 0x574d95, 0x635b9d, 0x4d488c],
+          palette,
+          [0xffa46c, 0xdd7546, 0xec935a, 0xf79f6f],
+          [0x358182, 0x44999b, 0x388989, 0x398f95],
+          [0x964286, 0xbb5095, 0xb34a8c, 0xad4884],
+        ][n];
+        for (let j = 0; j < 17; j++) {
+          let z = 6.7 - j * 0.84;
+          box(near, 9.4, 0.22, 0.816, 0, -0.092, z, boards[j % boards.length]);
+          for (let side of [-1, 1]) {
+            tube(near, side * 4.06, 0.019, z, 0.063, 0.063, 0.024, 0x774222, 7);
+            if (j % 5 === 0 || j === 15) {
+              let x = side * 4.45;
+              tube(near, x, -0.21, z, 0.34, 0.4, 3.32, 0x844126, 8);
+              tube(near, x, 1.44, z, 0.345, 0.37, 0.17, 0xf7bd63, 8);
+              for (let f of [0.93, 1.04, 1.15]) tube(near, x, f, z, 0.374, 0.374, 0.095, 0xffda8b, 8);
+              if (j !== 15) {
+                let len = 4.2;
+                for (let k = 0; k < 4; k++) {
+                  let t = (k + 0.5) / 4;
+                  let rope = tube(
+                    near,
+                    x,
+                    0.98 - 0.38 * Math.sin(t * Math.PI),
+                    z - t * len,
+                    0.073,
+                    0.073,
+                    len * 0.264,
+                    0xfad486,
+                    6,
+                  );
+                  rope.rotation.x = Math.PI / 2 - 0.31 * Math.cos(t * Math.PI);
+                }
+              }
+            }
+          }
+        }
+        if (!cloud) {
+          for (let j = 0; j < 95; j++) {
+            let z = -5 - rand() * 26,
+              x = (j % 2 ? -1 : 1) * (3.7 + rand() * (n === 0 ? 7 : n === 5 ? 9 : 2.6));
+            if (n === 7 || n === 3 || n === 2 || n === 6) continue;
+            gemShape(near, x, 0, z, 0.43, 0.33, 0.42, 0x55af29);
+            if (j % 2) {
+              tube(near, x, 0.32, z, 0.034, 0.04, 0.56, 0x238948, 5);
+              for (let t = 0; t < 5; t++)
+                gemShape(
+                  near,
+                  x + 0.14 * Math.sin(t * 1.257),
+                  0.6,
+                  z + 0.14 * Math.cos(t * 1.257),
+                  0.123,
+                  0.085,
+                  0.126,
+                  j % 3 ? 0xfffbdd : 0xff6374,
+                );
+              gemShape(near, x, 0.676, z, 0.12, 0.078, 0.12, 0xffba1b);
+            }
+          }
+        }
+        if (n === 3) {
+          for (let i = 0; i < 6; i++) {
+            let x = i % 2 ? 10 : -10,
+              z = -8 - Math.floor(i / 2) * 9;
+            tube(near, x, 6.45, z, 0.12, 4.2, 2.5, [0x7841c1, 0xf74965, 0x22c5bb][i % 3], 4).rotation.y = 0.785;
+            for (let xx of [-1.3, 1.3])
+              for (let yy of [1.4, 3.6]) {
+                box(near, 1.26, 1.5, 0.15, x + xx, yy, z + 2.52, 0x35376b);
+                box(near, 0.97, 1.24, 0.16, x + xx, yy, z + 2.56, 0xffdd76);
+              }
+          }
+          for (let i = 0; i < 4; i++)
+            for (let j = -7; j <= 7; j++)
+              gemShape(near, j, 5 + Math.pow(j / 7, 2), -8 - i * 8, 0.153, 0.19, 0.153, palette[(j + 7) % 7]);
+        }
+        if (n === 7) {
+          for (let s of [-1, 1]) {
+            tube(near, s * 8, 13, -28, 0, 4.6, 6, 0x7140d6, 8);
+            tube(near, s * 8, 16, -28, 0.08, 0.08, 4, 0xffbf2a);
+            box(near, 2.24, 1.3, 0.1, s * 8 + 1.12, 17.23, -28, 0xff3656);
+            for (let y of [3, 7]) box(near, 1.4, 2.2, 0.2, s * 8, y, -25.42, 0xffdf6a);
+          }
+          for (let i = -4; i <= 4; i++) box(near, 1.15, 1.7, 2, i * 2, 8, -33, 0xc29cff);
+        }
+        if (n === 2) {
+          for (let z of [-13, -25, -37])
+            for (let s of [-1, 1]) {
+              tube(near, s * 3, 4.66, z + 4.3, 0.24, 0.24, 0.74, 0xffc344);
+              box(near, 0.57, 0.22, 0.55, s * 3, 5.12, z + 4.3, 0x503e34);
+            }
+          const train = moving[0].m;
+          box(train, 1.88, 0.68, 0.12, 0, 2.13, 1.54, 0x244463);
+          tube(train, 0, 2, -1.28, 0.31, 0.22, 1.25, 0x22334a);
+          for (let side of [-1, 1])
+            for (let z of [-1.15, 1.15])
+              tube(train, 1.2 * side, 0.57, z, 0.53, 0.53, 0.22, 0x283051).rotation.z = 1.57;
+        }
+        if (n === 6)
+          for (let i = 0; i < 20; i++) {
+            let x = i % 2 ? 7 : -7,
+              z = -6 - rand() * 32;
+            for (let j = 0; j < 3; j++)
+              tube(
+                near,
+                x + j * 0.45,
+                1,
+                z,
+                0.05,
+                0.61,
+                2 + rand() * 2,
+                j % 2 ? 0x26c8b9 : 0x414bec,
+                5,
+              ).rotation.z = j * 0.34;
+          }
+        if (n === 4)
+          for (let i = 0; i < 5; i++) {
+            let point = platforms[1 + i * 3];
+            for (let j = 0; j < 3; j++) {
+              let arch = solid(
+                near,
+                new T.TorusGeometry(4.7 + j * 0.47, 0.26, 7, 24, Math.PI),
+                palette[(i + j) % 7],
+                point.x,
+                point.y,
+                point.z,
+              );
+              arch.castShadow = false;
+            }
+          }
+        for (let g of gates) {
+          let { x, y, z } = g.p;
+          for (let s of [-1, 1]) {
+            box(near, 0.93, 0.52, 0.93, x + s * 1.5, y + 0.26, z, 0xffa216);
+            tube(near, x + s * 1.5, y + 4, z, 0.01, 0.55, 0.86, 0xff7632, 6);
+          }
+        }
+        batch(far, false);
+        batch(near, true);
+      }
+
       function platform(x, y, z, w, d, c) {
-        box(map, w, 0.9, d, x, y - 0.45, z, c);
-        box(map, w, 0.13, d, x, y - 0.05, z, 0xffffff)
-          .material.color.set(c)
-          .lerp(new T.Color(0xffffff), 0.25);
+        if (platforms.length) {
+          box(map, w, 0.9, d, x, y - 0.45, z, c);
+          box(map, w, 0.13, d, x, y - 0.05, z, 0xffffff)
+            .material.color.set(c)
+            .lerp(new T.Color(0xffffff), 0.04);
+        }
         platforms.push({ x, y, z, w, d });
         return platforms.at(-1);
       }
@@ -898,7 +1389,7 @@
           m.add(
             new T.Mesh(
               new T.OctahedronGeometry(0.72),
-              new T.MeshStandardMaterial({ color: c, emissive: 0x005589 }),
+              new T.MeshStandardMaterial({ color: c, emissive: 0x055e81 }),
             ),
           );
         } else if (level === 5) {
@@ -911,6 +1402,13 @@
             sphere(m, 0.21, 0.18, 0.66, 0, 0x269e53).scale.set(1, 0.55, 0.6);
           }
         }
+        const ring = new T.Mesh(
+          new T.RingGeometry(0.78, 0.85, 32),
+          new T.MeshBasicMaterial({ color: 0xfff8a9, side: T.DoubleSide, transparent: true, opacity: 0.8 }),
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = -0.79;
+        m.add(ring);
         tokens.push(m);
         return m;
       }
@@ -918,6 +1416,7 @@
         gate(p, 16);
       }
       function build(n) {
+        yaw = pitch = 0;
         level = n;
         map.traverse((o) => {
           o.geometry?.dispose();
@@ -937,10 +1436,10 @@
         let sky = [0x9bdcff, 0xb9c7ff, 0xffd6a0, 0x262e68, 0xf5c5ff, 0xffdba0, 0x9bc8c0, 0xc7b7ff][n];
         scene.background.set(sky);
         scene.fog.color.set(sky);
-        platform(0, 0, 0, 14, 14, 0x70d39a);
+        platform(0, 0, 0, 8.66, 14.32, 0x70d39a);
         if (n === 0) {
-          platform(0, 0, -18, 24, 28, 0x80ce72);
-          for (let i = 0; i < 12; i++) tree(i % 2 ? 9 : -9, 0, -i * 2.5);
+          platform(0, 0, -18, 24, 28, 0x81ce39);
+
           for (let i = 0; i < 6; i++) marker(i % 2 ? 5 : -5, 1, -9 - i * 3, 0xffc832);
           taskGoal = 6;
           taskLabel = "尋找森林果實";
@@ -1041,7 +1540,7 @@
           platform(0, 0, -22, 18, 38, 0x88c6a7);
           for (let i = 0; i < 7; i++)
             for (let s of [-1, 1]) prop(5, 5 + (i % 3) * 2, 5, s * 10, 2.5, -8 - i * 5, 0x668f92);
-          for (let i = 0; i < 4; i++) marker(i % 2 ? 5 : -5, 1, -10 - i * 8, 0x7deaff);
+          for (let i = 0; i < 4; i++) marker(i % 2 ? 5 : -5, 1, -10 - i * 8, 0x11e5ff);
           taskGoal = 4;
           taskLabel = "尋找山谷回音水晶";
           finish(platform(0, 0, -48, 14, 16, 0x9edbd1));
@@ -1058,19 +1557,20 @@
           taskGoal = 0;
           taskLabel = "挑戰城堡國語試煉";
         }
-        for (let i = 0; i < 12; i++) {
-          let cx = (i % 2 ? -1 : 1) * (10 + Math.abs(Math.sin(i * 7.3)) * 12),
-            cz = -i * 7 + 5;
-          for (let j = 0; j < 3; j++)
-            sphere(map, j === 1 ? 1.85 : 1.35, cx + Math.sign(cx) * j * 1.5, 2 + Math.cos(i) * 2, cz, 0xffffff);
-        }
+        dress(n);
         map.traverse((o) => {
-          if (o.isMesh && o.geometry.parameters.height >= 2.5 && !blockers.includes(o)) blockers.push(o);
+          if (
+            o.isMesh &&
+            (o.geometry.parameters?.height >= 2.5 || (o.geometry.parameters?.width > 4 && o.position.y > 3)) &&
+            !blockers.includes(o)
+          )
+            blockers.push(o);
         });
         resetKeys();
         respawn();
         placeCamera();
         updateMission();
+        guide();
         $("world").value = n;
       }
       Object.assign(phon, { 成: "ㄔㄥˊ", 功: "ㄍㄨㄥ", 就: "ㄐㄧㄡˋ", 能: "ㄋㄥˊ" });
@@ -1117,7 +1617,7 @@
               dist = d;
             }
           }
-        $("arrow").style.transform = "rotate(" + Math.atan2(target.x - pos.x, pos.z - target.z) + "rad)";
+        $("arrow").style.transform = "rotate(" + (Math.atan2(target.x - pos.x, pos.z - target.z) + yaw) + "rad)";
       }
       function respawn() {
         const p = platforms[checkpoint] || platforms[0];
@@ -1285,7 +1785,7 @@
         $("panel").hidden = false;
         $("ui").inert = true;
         $("readPrompt").hidden = true;
-        $("counter").textContent = "黃金喵 3D ｜ V1.4.1";
+        $("counter").textContent = "黃金喵 3D ｜ V1.5";
         $("question").textContent = "家長學習報告";
         $("answers").replaceChildren();
         $("feedback").innerText =
@@ -1312,12 +1812,22 @@
       };
       const keymap = { ArrowUp: "w", ArrowDown: "s", ArrowLeft: "a", ArrowRight: "d", " ": "jump" };
       function resetKeys() {
+        releaseStick();
+        drag = null;
         keys = {};
         jumpReq = false;
         document.querySelectorAll(".held").forEach((b) => b.classList.remove("held"));
       }
       addEventListener("keydown", (e) => {
-        if (!$("panel").hidden || e.target.tagName === "SELECT" || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (
+          !$("drawer").hidden ||
+          !$("panel").hidden ||
+          e.target.tagName === "SELECT" ||
+          e.altKey ||
+          e.ctrlKey ||
+          e.metaKey
+        )
+          return;
         let k = keymap[e.key] || e.key.toLowerCase();
         if (["w", "a", "s", "d", "jump"].includes(k)) {
           e.preventDefault();
@@ -1331,53 +1841,131 @@
       });
       addEventListener("blur", resetKeys);
       document.addEventListener("visibilitychange", resetKeys);
-      for (const [key, angle, name] of [
-        ["w", 0, "前進"],
-        ["a", 270, "向左"],
-        ["s", 180, "後退"],
-        ["d", 90, "向右"],
-        ["jump", 0, "跳躍"],
-      ]) {
-        let b = key === "jump" ? $("jump") : document.createElement("button");
-        b.dataset.key = key;
-        b.setAttribute("aria-label", name);
-        if (key !== "jump") {
-          b.innerHTML =
-            '<svg viewBox="0 0 24 24" style="transform:rotate(' +
-            angle +
-            'deg)"><path d="M10 3Q12 0 14 3L22 18Q23 21 20 21H4Q1 21 2 18Z"/></svg>';
-          document.querySelector(".pad").append(b);
-        }
-        b.onpointerdown = (e) => {
-          e.preventDefault();
-          b.setPointerCapture(e.pointerId);
-          b.classList.add("held");
-          if (key === "jump") jumpReq = true;
-          else keys[key] = true;
-        };
-        b.onlostpointercapture =
-          b.onpointerup =
-          b.onpointercancel =
-            () => {
-              keys[key] = false;
-              b.classList.remove("held");
-            };
-        b.oncontextmenu = (e) => e.preventDefault();
+      const pos = player.position,
+        stick = $("stick"),
+        canvas = renderer.domElement;
+      let sx = 0,
+        sz = 0,
+        stickTouch = null,
+        drag = null,
+        yaw = 0,
+        pitch = 0,
+        camY = 0;
+      function releaseStick(e) {
+        if (e && e.pointerId !== stickTouch) return;
+        stickTouch = null;
+        sx = sz = 0;
+        $("knob").style.transform = "";
       }
-      const pos = player.position;
+      function steer(e) {
+        if (e.pointerId !== stickTouch) return;
+        const b = stick.getBoundingClientRect(),
+          r = b.width * 0.32,
+          x = e.clientX - b.left - b.width / 2,
+          z = e.clientY - b.top - b.height / 2,
+          d = Math.max(r, Math.hypot(x, z));
+        sx = x / d;
+        sz = z / d;
+        if (Math.hypot(sx, sz) < 0.12) sx = sz = 0;
+        $("knob").style.transform = "translate(" + sx * r + "px," + sz * r + "px)";
+      }
+      stick.onpointerdown = (e) => {
+        e.preventDefault();
+        if (stickTouch !== null) return;
+        stickTouch = e.pointerId;
+        stick.setPointerCapture(e.pointerId);
+        steer(e);
+      };
+      stick.onpointermove = steer;
+      stick.onpointerup = stick.onpointercancel = stick.onlostpointercapture = releaseStick;
+      $("jump").onpointerdown = (e) => {
+        e.preventDefault();
+        jumpReq = true;
+      };
+      $("jump").onclick = (e) => {
+        if (!e.detail) jumpReq = true;
+      };
+      canvas.onpointerdown = (e) => {
+        if (drag) return;
+        canvas.setPointerCapture(e.pointerId);
+        drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      };
+      canvas.onpointermove = (e) => {
+        if (drag?.id !== e.pointerId) return;
+        yaw -= (e.clientX - drag.x) * 0.007;
+        pitch = T.MathUtils.clamp(pitch + (e.clientY - drag.y) * 0.005, -0.2, 0.69);
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+      };
+      canvas.onpointerup =
+        canvas.onlostpointercapture =
+        canvas.onpointercancel =
+          (e) => {
+            if (e.pointerId === drag?.id) drag = null;
+          };
+      $("resetCam").onclick = () => {
+        yaw = pitch = 0;
+        camY = pos.y;
+        guide();
+      };
+      function menu(open) {
+        resetKeys();
+        $("drawer").hidden = !open;
+        for (let id of ["controls", "top", "mission", "resume"]) $(id).inert = open;
+        canvas.style.pointerEvents = open ? "none" : "";
+        if (open) $("go").focus();
+      }
+      $("menuBtn").onclick = () => menu(true);
+      $("exit").onclick = $("go").onclick = () => menu(false);
+      $("drawer")
+        .querySelector("nav")
+        .addEventListener(
+          "click",
+          (e) => {
+            if (e.target.closest("button")) menu(false);
+          },
+          true,
+        );
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && $("panel").hidden) menu($("drawer").hidden);
+      });
+      $("full").hidden = !document.fullscreenEnabled;
+      $("full").onclick = async () => {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else await document.documentElement.requestFullscreen();
+          menu(false);
+        } catch {
+          notify("這台裝置可轉成橫向遊玩");
+        }
+      };
+      Object.assign(phon, { 繼: "ㄐㄧˋ", 續: "ㄒㄩˋ" });
+      $("go").innerHTML = annotate("繼續冒險");
+      let needsFrame = true;
       function resize() {
+        needsFrame = true;
         camera.aspect = innerWidth / innerHeight;
-        camera.fov = 56;
+        camera.fov = camera.aspect < 1 ? 64 : 54;
         camera.updateProjectionMatrix();
         renderer.setSize(innerWidth, innerHeight);
         placeCamera();
       }
-      function placeCamera() {
-        let scale = Math.max(1, Math.min(1.65, 0.78 / camera.aspect));
-        camera.position.set(pos.x, pos.y + 6.3 * scale, pos.z + 10 * scale);
-        camera.lookAt(pos.x, pos.y + 1.16, pos.z - 4.6 * scale);
+      function placeCamera(dt = 0) {
+        let portrait = camera.aspect < 1,
+          dist = portrait ? Math.min(12, 6.9 / camera.aspect) : 8.25;
+        let angle = (portrait ? 0.245 : 0.17) + pitch;
+        camY = dt ? T.MathUtils.lerp(camY, pos.y, 1 - Math.exp(-12 * dt)) : pos.y;
+        let y = camY + (portrait ? 2.54 : 2.57);
+        camera.position.set(
+          pos.x + Math.sin(yaw) * Math.cos(angle) * dist,
+          Math.max(0.72, y + Math.sin(angle) * dist),
+          pos.z + Math.cos(yaw) * Math.cos(angle) * dist,
+        );
+        camera.lookAt(pos.x, y, pos.z);
+        skyDome.position.copy(camera.position);
       }
       addEventListener("resize", resize);
+
       function support(x, z) {
         let top = null;
         for (const p of platforms) {
@@ -1395,13 +1983,18 @@
         else if (support(pos.x, pos.z + dz)) pos.z += dz;
       }
       function step(dt) {
-        let dx = Number(!!keys.d) - Number(!!keys.a),
-          dz = Number(!!keys.s) - Number(!!keys.w),
-          len = Math.hypot(dx, dz);
-        if (len) {
-          move((dx / len) * 7.8 * dt, (dz / len) * 7.8 * dt);
-          player.rotation.y = Math.atan2(-dx, -dz);
+        const x = Number(!!keys.d) - Number(!!keys.a) + sx,
+          z = Number(!!keys.s) - Number(!!keys.w) + sz;
+        let len = Math.hypot(x, z),
+          speed = Math.min(1, len);
+        if (len > 0.01) {
+          const dx = x * Math.cos(yaw) + z * Math.sin(yaw),
+            dz = z * Math.cos(yaw) - x * Math.sin(yaw);
+          move((dx / len) * speed * 7.8 * dt, (dz / len) * speed * 7.8 * dt);
+          let diff = Math.atan2(-dx, -dz) - player.rotation.y;
+          player.rotation.y += Math.atan2(Math.sin(diff), Math.cos(diff)) * (1 - Math.exp(-20 * dt));
         }
+
         let floor = support(pos.x, pos.z);
         if (!floor) {
           resetKeys();
@@ -1423,12 +2016,15 @@
           vy = 0;
           checkpoint = platforms.indexOf(floor);
         }
-        player.userData.legs.forEach(
-          (l, i) => (l.rotation.x = len && ground ? Math.sin(time * 13 + i * Math.PI) * 0.45 : 0),
-        );
-        let side = support(pos.x + 1.85, pos.z + 0.8) ? 1 : -1;
-        friend.position.lerp(new T.Vector3(pos.x + side * 1.85, pos.y, pos.z + 0.8), 1 - Math.exp(-14 * dt));
+
+        gait(player, speed, 0);
+        gait(friend, speed, 0.7);
+        const fx = Math.cos(yaw) * 1.94 + 0.56 * Math.sin(yaw),
+          fz = -Math.sin(yaw) * 1.94 + 0.56 * Math.cos(yaw);
+        const side = support(pos.x + fx, pos.z + fz) ? 1 : -1;
+        friend.position.lerp(new T.Vector3(pos.x + side * fx, pos.y, pos.z + side * fz), 1 - Math.exp(-12 * dt));
         friend.rotation.y = player.rotation.y;
+
         for (let m of tokens) {
           if (
             m.visible &&
@@ -1468,17 +2064,25 @@
           if (a.kind === "train") a.m.position.z = -9 - (Math.sin(time * 0.45) + 1) * 13;
         }
         for (let m of tokens) {
-          m.position.y = m.userData.baseY + Math.sin(time * 3 + m.position.x) * 0.12;
+          m.position.y = m.userData.baseY + Math.sin(time * 3 + m.position.x) * 0.095;
           m.rotation.y = Math.sin(time * 2) * 0.45;
         }
         for (let g of gates) g.gem.position.y = g.p.y + 2.65 + Math.sin(time * 3) * 0.16;
         // 鏡頭與玩家之間的大型障礙物暫時淡出。
         for (let o of blockers) {
           const size = o.geometry?.parameters;
+          const hx = (size?.width || 2.4) * 0.5 + 0.55,
+            hz = (size?.depth || 4) * 0.5 + 0.55;
+          const x = camera.position.x - pos.x,
+            z = camera.position.z - pos.z;
+          const minX = (o.position.x - hx - pos.x) / (x || 1e-8),
+            maxX = (o.position.x + hx - pos.x) / (x || 1e-8);
+          const minZ = (o.position.z - hz - pos.z) / (z || 1e-8),
+            maxZ = (o.position.z + hz - pos.z) / (z || 1e-8);
           const fade =
-            Math.abs(o.position.x - pos.x) < (size?.width || 2.4) / 2 + 1.15 &&
-            o.position.z > pos.z - (size?.depth || 4) / 2 - 0.65 &&
-            o.position.z < camera.position.z + 3;
+            Math.max(0, Math.min(minX, maxX), Math.min(minZ, maxZ)) <=
+            Math.min(1, Math.max(minX, maxX), Math.max(minZ, maxZ));
+
           if (fade !== o.userData.faded) {
             o.userData.faded = fade;
             o.traverse((m) => {
@@ -1491,7 +2095,7 @@
             });
           }
         }
-        sun.position.copy(pos).add(new T.Vector3(12, 30, 15));
+        sun.position.copy(pos).add(new T.Vector3(-14, 29, 15));
         sun.target.position.copy(pos);
       }
       let clock = new T.Clock(),
@@ -1499,10 +2103,17 @@
       function loop() {
         requestAnimationFrame(loop);
         let dt = Math.min(clock.getDelta(), 0.065);
-        if (!$("panel").hidden || document.hidden) return;
+        if (document.hidden) return;
+        if (!$("panel").hidden || !$("drawer").hidden) {
+          if (needsFrame) {
+            renderer.render(scene, camera);
+            needsFrame = false;
+          }
+          return;
+        }
         time += dt;
         step(dt);
-        placeCamera();
+        placeCamera(dt);
         animate();
         renderer.render(scene, camera);
       }
